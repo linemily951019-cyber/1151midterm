@@ -3188,17 +3188,7 @@ const EVENT_ALBUMS = [
       updatePhotoLightbox();
       document.getElementById('photo-lightbox')?.classList.remove('hidden');
     }
-    function openPhotoLightbox(albumId, startIndex) {
-      const album = EVENT_ALBUMS.find(a => a.id === albumId);
-      if (!album) return;
-      lightboxPhotos = Array.from({ length: album.count }, (_, i) => ({
-        src: `${EVENT_IMG_BASE}/${album.id}/${i + 1}.jpg`,
-        caption: `${album.title}（${i + 1} / ${album.count}）`
-      }));
-      lightboxIndex = startIndex;
-      updatePhotoLightbox();
-      document.getElementById('photo-lightbox')?.classList.remove('hidden');
-    }
+  
 
     function updatePhotoLightbox() {
       const img = document.getElementById('lightbox-img');
@@ -3361,6 +3351,9 @@ const EVENT_ALBUMS = [
           `).join('')}
         `;
       }
+      if (isSendingMessage){
+         setChatInputLocked(true);
+     }  
     }
     window.addEventListener('DOMContentLoaded', () => {
       loadUserPreferences();
