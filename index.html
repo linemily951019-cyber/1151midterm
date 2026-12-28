@@ -527,6 +527,32 @@
     .skip-link:focus {
       top: 1rem;
     }
+
+    /* 膳膳輸入中動畫點點 */
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--primary);
+      display: inline-block;
+      animation: typingBounce 1.2s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+    @keyframes typingBounce {
+      0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.35;
+      }
+      40% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
   </style>
 </head>
 
@@ -715,9 +741,9 @@
 
           <!-- 下方三欄：最新消息 / 行事曆 / 聯絡資訊 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="rounded-2xl p-5 border flex flex-col" style="background-color: var(--bg-card); border-color: var(--border-line);">
+            <div class="rounded-2xl p-5 border md:h-[360px] overflow-y-auto" style="background-color: var(--bg-card); border-color: var(--border-line);">
               <h3 class="notebook-heading text-base"><span>📢</span> 最新消息</h3>
-              <div id="news-list" class="space-y-2.5 flex-1"></div>
+              <div id="news-list" class="space-y-2.5"></div>
             </div>
 
             <div class="rounded-2xl p-5 border md:h-[360px] overflow-y-auto" style="background-color: var(--bg-card); border-color: var(--border-line);">
@@ -923,16 +949,53 @@
           </div>
 
           <div>
+            <h2 class="notebook-heading text-lg"><span>🔍</span> 檢查時段與規定</h2>
+            <ul class="space-y-3 text-sm sm:text-base">
+              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
+                <span class="font-bold" style="color: var(--primary);">01</span>
+                <span>本學期共計 10 次，分為<strong>學餐檢查（一）9/29－10/30（5 次）</strong>與<strong>學餐檢查（二）11/2－12/18（5 次）</strong>。</span>
+              </li>
+              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
+                <span class="font-bold" style="color: var(--primary);">02</span>
+                <span>每日檢查時段為週一至週五 <strong>09:00－11:00、13:30－17:00</strong>，務必避開用餐尖峰時段（11:30－13:30、17:30－19:00）。</span>
+              </li>
+              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
+                <span class="font-bold" style="color: var(--primary);">03</span>
+                <span>期中考週（11/9－11/20）、期中考前一週、期末考及期末考前一週暫停檢查；遇國定假日與颱風假亦不須補班。</span>
+              </li>
+              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
+                <span class="font-bold" style="color: var(--primary);">04</span>
+                <span>執勤時間自訂、無遲到原則；缺席無須請假但<strong>不可代班</strong>，事後任一時段補班即可。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div id="quiz-section" class="scroll-mt-28">
             <div class="notebook-heading text-lg justify-between">
               <div class="flex items-center gap-2"><span>✏️</span> 小小測驗（食安稽核挑戰）</div>
-              <span id="quiz-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--primary-soft); color: var(--text-main);">已完成 0 / 5 題</span>
+              <span id="quiz-progress-text" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--primary-soft); color: var(--text-main);">已完成 0 / 5 題</span>
             </div>
 
-            <div class="w-full h-2 rounded-full mb-5 overflow-hidden" style="background-color: var(--border-line);">
+            <!-- 開始測驗封面卡 -->
+            <div id="quiz-start-card" class="p-6 sm:p-8 rounded-2xl border text-center space-y-4 shadow-sm" style="background-color: var(--bg-card); border-color: var(--border-line);">
+              <div class="w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl" style="background-color: var(--primary-soft);">📝</div>
+              <div class="space-y-1.5">
+                <h3 class="text-base sm:text-lg font-bold" style="color: var(--text-main);">準備好挑戰食安稽核小測驗了嗎？</h3>
+                <p class="text-sm leading-relaxed max-w-md mx-auto" style="color: var(--text-muted);">共 5 題選擇題，涵蓋上方的檢查組別、地點與時段規定，完成後即可蓋上專屬稽核印章！</p>
+              </div>
+              <button
+                type="button"
+                onclick="startQuiz()"
+                class="px-7 py-2.5 rounded-full text-sm font-bold shadow-sm transition hover:opacity-90 active:scale-95"
+                style="background-color: var(--accent); color: var(--accent-text);"
+              >開始測驗</button>
+            </div>
+
+            <div id="quiz-progress-wrapper" class="hidden w-full h-2 rounded-full mb-5 overflow-hidden" style="background-color: var(--border-line);">
               <div id="quiz-progress-bar" class="h-full transition-all duration-300 rounded-full" style="width: 0%; background-color: var(--primary);"></div>
             </div>
 
-            <div id="quiz-container" class="space-y-4"></div>
+            <div id="quiz-container" class="hidden space-y-4"></div>
 
             <div id="quiz-result-card" class="hidden mt-6 p-6 rounded-2xl border-2 text-center relative overflow-hidden" style="background-color: var(--bg-card); border-color: var(--primary);">
               <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -946,11 +1009,21 @@
                   <h3 id="quiz-score-title" class="text-2xl font-bold my-1"></h3>
                   <p id="quiz-score-desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);"></p>
                   <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                    <button
+                      type="button"
+                      id="quiz-review-toggle-btn"
+                      onclick="toggleQuizReview()"
+                      aria-expanded="false"
+                      aria-controls="quiz-review-list"
+                      class="px-5 py-2 rounded-full text-sm font-semibold border transition hover:opacity-85"
+                      style="background-color: var(--bg-paper); border-color: var(--primary); color: var(--primary);"
+                    >📖 檢視題目與詳解</button>
                     <button type="button" onclick="resetQuiz()" class="px-5 py-2 rounded-full text-sm font-semibold text-white transition hover:opacity-90" style="background-color: var(--primary);">🔄 再測一次</button>
                     <button type="button" onclick="navigateTo('join')" class="px-5 py-2 rounded-full text-sm font-semibold transition hover:opacity-90" style="background-color: var(--accent); color: var(--accent-text);">查看入社與認證 →</button>
                   </div>
                 </div>
               </div>
+              <div id="quiz-review-list" class="hidden mt-5 pt-5 border-t text-left space-y-4 scroll-mt-28" style="border-color: var(--border-line);"></div>
             </div>
           </div>
         </section>
@@ -959,27 +1032,7 @@
              VIEW 4: 活動日程 (Tab 3)
              =================================== -->
         <section id="view-schedule" class="page-view space-y-7">
-          <div>
-            <h2 class="notebook-heading text-lg"><span>🔍</span> 學餐檢查</h2>
-            <ul class="space-y-3 text-sm sm:text-base">
-              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
-                <span class="font-bold" style="color: var(--primary);">01</span>
-                <span>本學期共計 10 次，分為<strong>學餐檢查（一）9/29－10/30（5 次）</strong>與<strong>學餐檢查（二）11/2－12/18（5 次）</strong>。</span>
-              </li>
-              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
-                <span class="font-bold" style="color: var(--primary);">02</span>
-                <span>每日檢查時段為週一至週五 <strong>09:00－11:00、13:00－17:00</strong>，務必避開用餐尖峰時段（11:30－13:00）。</span>
-              </li>
-              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
-                <span class="font-bold" style="color: var(--primary);">03</span>
-                <span>期中考週（11/9－11/20）、期中考前一週、期末考及期末考前一週暫停檢查；遇國定假日與颱風假亦不須補班。</span>
-              </li>
-              <li class="p-3.5 rounded-xl border flex gap-3" style="background-color: var(--bg-card); border-color: var(--border-line);">
-                <span class="font-bold" style="color: var(--primary);">04</span>
-                <span>執勤時間自訂、無遲到原則；缺席無須請假但<strong>不可代班</strong>，事後任一時段補班即可。</span>
-              </li>
-            </ul>
-          </div>
+          
 
           <div>
             <h2 class="notebook-heading text-lg"><span>🍳</span> 社課活動</h2>
@@ -1143,16 +1196,23 @@
               </div>
 
               <div class="rounded-2xl border flex-1 flex flex-col overflow-hidden min-h-0" style="background-color: var(--bg-card); border-color: var(--border-line);">
-                <div class="px-4 py-2.5 text-xs font-bold border-b" style="background-color: var(--primary-soft); border-color: var(--border-line); color: var(--text-main);">
-                  💡 不知道從哪邊開始問？點擊直接發問
+                <div class="p-2 border-b flex items-center gap-2 flex-shrink-0" style="background-color: var(--primary-soft); border-color: var(--border-line);">
+                  <button
+                    type="button"
+                    id="desktop-qtab-hot"
+                    onclick="switchQuickTab('hot')"
+                    aria-pressed="true"
+                    class="flex-1 px-2 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap"
+                  >🔥 <span id="quick-phase-tag">期末認證期</span></button>
+                  <button
+                    type="button"
+                    id="desktop-qtab-common"
+                    onclick="switchQuickTab('common')"
+                    aria-pressed="false"
+                    class="flex-1 px-2 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap"
+                  >📌 常見問題</button>
                 </div>
-                <div class="p-3 space-y-2 overflow-y-auto flex-1">
-                  <button type="button" onclick="sendQuickQuestion(this.textContent)" class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5" style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);">我想加入膳督團，請問報名方式跟社費是多少？</button>
-                  <button type="button" onclick="sendQuickQuestion(this.textContent)" class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5" style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);">學餐檢查有哪些組別和地點？</button>
-                  <button type="button" onclick="sendQuickQuestion(this.textContent)" class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5" style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);">臨時不能去檢查可以請假或找人代班嗎？</button>
-                  <button type="button" onclick="sendQuickQuestion(this.textContent)" class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5" style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);">參與認證和執行認證要怎麼拿到？</button>
-                  <button type="button" onclick="sendQuickQuestion(this.textContent)" class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5" style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);">DIY 活動需要繳材料費或自己帶東西嗎？</button>
-                </div>
+                <div id="desktop-quick-questions" class="p-3 space-y-2 overflow-y-auto flex-1"></div>
               </div>
             </div>
 
@@ -1195,19 +1255,13 @@
                         🔊 朗讀
                       </button>
                     </div>
-                    <div class="md:hidden flex flex-wrap gap-1.5">
-                      <button type="button" onclick="sendQuickQuestion('我想加入膳督團，請問報名方式跟社費是多少？')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95" style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);">報名方式與社費</button>
-                      <button type="button" onclick="sendQuickQuestion('學餐檢查有哪些組別和地點？')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95" style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);">檢查組別與地點</button>
-                      <button type="button" onclick="sendQuickQuestion('臨時不能去檢查可以請假或找人代班嗎？')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95" style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);">請假與補班規定</button>
-                      <button type="button" onclick="sendQuickQuestion('參與認證和執行認證要怎麼拿到？')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95" style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);">如何拿到認證</button>
-                      <button type="button" onclick="sendQuickQuestion('DIY 活動需要繳材料費或自己帶東西嗎？')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95" style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);">DIY 活動須知</button>
-                    </div>
+                    <div id="mobile-quick-questions" class="md:hidden flex flex-wrap gap-1.5"></div>
                   </div>
                 </div>
               </div>
 
               <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-2 sm:p-3 border-t flex items-center gap-1.5 sm:gap-2 flex-shrink-0 w-full" style="background-color: var(--bg-paper); border-color: var(--border-line);">
-                <button type="button" id="mic-btn" onclick="toggleVoiceInput()" aria-label="語音輸入" title="點擊開始語音輸入" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 border transition hover:opacity-85" style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--primary);">
+                <button type="button" id="mic-btn" onclick="toggleVoiceInput()" aria-label="語音輸入" title="點擊開始語音輸入" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 border transition hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed" style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--primary);">
                   <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path>
@@ -1218,11 +1272,11 @@
                   type="text"
                   autocomplete="off"
                   placeholder="請輸入問題..."
-                  class="flex-1 min-w-0 w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border text-sm focus:outline-none focus:ring-2"
+                  class="flex-1 min-w-0 w-full h-9 sm:h-10 px-3 sm:px-4 rounded-full border text-sm focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--text-main);"
                 />
-                <button type="submit" aria-label="送出訊息" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-sm transition hover:opacity-90 active:scale-95" style="background-color: var(--primary);">
-                  <svg class="w-4 h-4 sm:w-5 sm:h-5 translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <button type="submit" id="chat-send-btn" aria-label="送出訊息" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-sm transition hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" style="background-color: var(--primary);">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5 -translate-x-[1px] translate-y-[1px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
                   </svg>
                 </button>
@@ -1739,9 +1793,36 @@
     /* =========================================
 3. 無障礙：字體縮放與深淺色模式
        ========================================= */
+    const THEME_STORAGE_KEY = 'tkusdt_theme';
+    const FONT_SIZE_STORAGE_KEY = 'tkusdt_font_size';
+
+    function applyTheme(theme) {
+      const validTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', validTheme);
+      document.querySelectorAll('.theme-icon').forEach(icon => {
+        icon.textContent = validTheme === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    function loadUserPreferences() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyTheme(savedTheme);
+        }
+
+        const savedFontSize = Number(localStorage.getItem(FONT_SIZE_STORAGE_KEY));
+        if (Number.isFinite(savedFontSize) && savedFontSize >= 13 && savedFontSize <= 20) {
+          currentFontSize = savedFontSize;
+          document.documentElement.style.setProperty('--font-scale', `${currentFontSize}px`);
+        }
+      } catch (e) {}
+    }
+
     function changeFontSize(delta) {
       currentFontSize = Math.min(20, Math.max(13, currentFontSize + delta));
       document.documentElement.style.setProperty('--font-scale', `${currentFontSize}px`);
+      try { localStorage.setItem(FONT_SIZE_STORAGE_KEY, String(currentFontSize)); } catch (e) {}
       showToast(`字體大小已調整為 ${currentFontSize}px`);
     }
 
@@ -1749,10 +1830,8 @@
       const html = document.documentElement;
       const isDark = html.getAttribute('data-theme') === 'dark';
       const nextTheme = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', nextTheme);
-      document.querySelectorAll('.theme-icon').forEach(icon => {
-        icon.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
-      });
+      applyTheme(nextTheme);
+      try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (e) {}
       showToast(nextTheme === 'dark' ? '已切換為深色模式' : '已切換為淺色模式');
     }
 
@@ -1884,42 +1963,11 @@
     ];
 
     let quizAnswers = {};
+    let currentQuizIndex = 0;
 
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      if (!container) return;
-      container.innerHTML = '';
-      quizData.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'p-4 sm:p-5 rounded-2xl border transition-all';
-        card.style.backgroundColor = 'var(--bg-card)';
-        card.style.borderColor = 'var(--border-line)';
-
-        const optionsHtml = item.options.map(opt => `
-          <button
-            type="button"
-            onclick="selectQuizOption(${index}, '${opt.key}')"
-            id="q-${index}-opt-${opt.key}"
-            class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all hover:opacity-90"
-            style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);"
-          >${opt.text}</button>
-        `).join('');
-
-        card.innerHTML = `
-          <div class="text-xs font-bold mb-1" style="color: var(--primary);">${item.title}</div>
-          <p class="font-semibold text-sm sm:text-base mb-3">${item.question}</p>
-          <div class="space-y-2">${optionsHtml}</div>
-          <div id="q-${index}-feedback" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function selectQuizOption(qIndex, chosenKey) {
-      if (quizAnswers[qIndex]) return;
+    function applyQuizAnsweredState(qIndex, savedAnswer, shouldFocusFeedback) {
       const item = quizData[qIndex];
-      const isCorrect = chosenKey === item.answer;
-      quizAnswers[qIndex] = { chosenKey, isCorrect };
+      const { chosenKey, isCorrect } = savedAnswer;
 
       item.options.forEach(opt => {
         const btn = document.getElementById(`q-${qIndex}-opt-${opt.key}`);
@@ -1944,25 +1992,214 @@
         fb.setAttribute('aria-live', 'polite');
         fb.style.backgroundColor = isCorrect ? 'rgba(107, 163, 135, 0.14)' : 'rgba(217, 138, 138, 0.14)';
         fb.innerHTML = `<strong>${isCorrect ? '✅ 答對了！' : `❌ 正確答案是 (${item.answer})`}</strong> ${item.explanation}`;
-        fb.focus();
+        if (shouldFocusFeedback) fb.focus();
       }
 
-      const answeredCount = Object.keys(quizAnswers).length;
-      document.getElementById('quiz-progress-text').textContent = `已完成 ${answeredCount} / ${quizData.length} 題`;
-      document.getElementById('quiz-progress-bar').style.width = `${(answeredCount / quizData.length) * 100}%`;
+      const navWrap = document.getElementById('quiz-nav-wrap');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (navWrap) navWrap.classList.remove('hidden');
+      if (nextBtn) nextBtn.classList.remove('hidden');
+    }
 
-      if (answeredCount === quizData.length) {
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const index = currentQuizIndex;
+      const item = quizData[index];
+      const isFirst = index === 0;
+      const isLast = index === quizData.length - 1;
+      const savedAnswer = quizAnswers[index];
+      const answeredCount = Object.keys(quizAnswers).length;
+      const showNavRow = !isFirst || Boolean(savedAnswer);
+
+      const progressText = document.getElementById('quiz-progress-text');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      if (progressText) progressText.textContent = `第 ${index + 1} / ${quizData.length} 題`;
+      if (progressBar) progressBar.style.width = `${(answeredCount / quizData.length) * 100}%`;
+
+      const optionsHtml = item.options.map(opt => `
+        <button
+          type="button"
+          onclick="selectQuizOption(${index}, '${opt.key}')"
+          id="q-${index}-opt-${opt.key}"
+          class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all hover:opacity-90"
+          style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);"
+        >${opt.text}</button>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="p-4 sm:p-5 rounded-2xl border transition-all" style="background-color: var(--bg-card); border-color: var(--border-line);">
+          <div class="text-xs font-bold mb-1" style="color: var(--primary);">${item.title}</div>
+          <p class="font-semibold text-sm sm:text-base mb-3">${item.question}</p>
+          <div class="space-y-2">${optionsHtml}</div>
+          <div id="q-${index}-feedback" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+          <div id="quiz-nav-wrap" class="${showNavRow ? '' : 'hidden '}mt-4 flex items-center justify-between gap-2">
+            ${isFirst ? '<span></span>' : `
+              <button
+                type="button"
+                id="quiz-prev-btn"
+                onclick="prevQuizQuestion()"
+                class="px-5 py-2 rounded-full text-sm font-bold border transition hover:opacity-85 active:scale-95"
+                style="background-color: var(--bg-paper); border-color: var(--primary); color: var(--primary);"
+              >← 上一題</button>
+            `}
+            <button
+              type="button"
+              id="quiz-next-btn"
+              onclick="nextQuizQuestion()"
+              class="${savedAnswer ? '' : 'hidden '}px-5 py-2 rounded-full text-sm font-bold shadow-sm transition hover:opacity-90 active:scale-95"
+              style="${isLast ? 'background-color: var(--accent); color: var(--accent-text);' : 'background-color: var(--primary); color: #FFFFFF;'}"
+            >${isLast ? '查看測驗結果 →' : '下一題 →'}</button>
+          </div>
+        </div>
+      `;
+
+      // 若這題之前已作答過，切回來時自動還原選項顏色、詳解與下一題按鈕
+      if (savedAnswer) {
+        applyQuizAnsweredState(index, savedAnswer, false);
+      }
+    }
+
+    function selectQuizOption(qIndex, chosenKey) {
+      if (quizAnswers[qIndex]) return;
+      const item = quizData[qIndex];
+      const isCorrect = chosenKey === item.answer;
+      quizAnswers[qIndex] = { chosenKey, isCorrect };
+
+      applyQuizAnsweredState(qIndex, quizAnswers[qIndex], true);
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      const progressBar = document.getElementById('quiz-progress-bar');
+      if (progressBar) progressBar.style.width = `${(answeredCount / quizData.length) * 100}%`;
+    }
+
+    function focusAndScrollQuiz() {
+      const container = document.getElementById('quiz-container');
+      const target =
+        container?.querySelector('button[id^="q-"]:not(:disabled)') ||
+        document.getElementById('quiz-next-btn');
+      if (target && !target.classList.contains('hidden')) {
+        target.focus({ preventScroll: true });
+      }
+
+      const quizSection = document.getElementById('quiz-section');
+      if (quizSection) {
+        quizSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex -= 1;
+        renderQuiz();
+        focusAndScrollQuiz();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizData.length - 1) {
+        currentQuizIndex += 1;
+        renderQuiz();
+        focusAndScrollQuiz();
+      } else {
         showQuizResult();
+      }
+    }
+
+    function collapseQuizReview() {
+      const reviewList = document.getElementById('quiz-review-list');
+      const toggleBtn = document.getElementById('quiz-review-toggle-btn');
+      if (reviewList) {
+        reviewList.classList.add('hidden');
+        reviewList.innerHTML = '';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = '📖 檢視題目與詳解';
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function renderQuizReview() {
+      const reviewList = document.getElementById('quiz-review-list');
+      if (!reviewList) return;
+
+      reviewList.innerHTML = quizData.map((item, index) => {
+        const saved = quizAnswers[index];
+        const isCorrect = saved?.isCorrect === true;
+        const badgeStyle = isCorrect
+          ? 'background-color: rgba(107, 163, 135, 0.22); border: 1px solid var(--stamp-green); color: var(--text-main);'
+          : 'background-color: rgba(217, 138, 138, 0.22); border: 1px solid var(--stamp-red); color: var(--text-main);';
+        const badgeText = isCorrect ? '✅ 答對' : '❌ 答錯';
+
+        const optionsHtml = item.options.map(opt => {
+          const isAnswer = opt.key === item.answer;
+          const isChosen = saved?.chosenKey === opt.key;
+
+          let optStyle = 'border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main); opacity: 0.65;';
+          let tag = '';
+
+          if (isAnswer) {
+            optStyle = 'border-color: var(--stamp-green); background-color: rgba(107, 163, 135, 0.18); color: var(--text-main); font-weight: 700;';
+            tag = isChosen ? '（你的選擇・正解）' : '（正解）';
+          } else if (isChosen) {
+            optStyle = 'border-color: var(--stamp-red); background-color: rgba(217, 138, 138, 0.18); color: var(--text-main);';
+            tag = '（你的選擇）';
+          }
+
+          return `<div class="px-3 py-2 rounded-xl border text-xs sm:text-sm" style="${optStyle}">${opt.text}${tag ? ` <span class="text-xs font-semibold">${tag}</span>` : ''}</div>`;
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-xl border space-y-2.5" style="background-color: var(--bg-paper); border-color: var(--border-line);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color: var(--primary);">${item.title}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full flex-shrink-0" style="${badgeStyle}">${badgeText}</span>
+            </div>
+            <p class="font-semibold text-sm">${item.question}</p>
+            <div class="space-y-1.5">${optionsHtml}</div>
+            <div class="p-2.5 rounded-lg text-xs sm:text-sm leading-relaxed" style="background-color: var(--primary-soft); color: var(--text-main);">
+              <strong>💡 解析：</strong>${item.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleQuizReview() {
+      const reviewList = document.getElementById('quiz-review-list');
+      const toggleBtn = document.getElementById('quiz-review-toggle-btn');
+      if (!reviewList || !toggleBtn) return;
+
+      const willOpen = reviewList.classList.contains('hidden');
+      if (willOpen) {
+        renderQuizReview();
+        reviewList.classList.remove('hidden');
+        toggleBtn.textContent = '▲ 收合題目與詳解';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        reviewList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        reviewList.classList.add('hidden');
+        toggleBtn.textContent = '📖 檢視題目與詳解';
+        toggleBtn.setAttribute('aria-expanded', 'false');
       }
     }
 
     function showQuizResult() {
       const score = Object.values(quizAnswers).filter(a => a.isCorrect).length;
+      const container = document.getElementById('quiz-container');
       const card = document.getElementById('quiz-result-card');
       const titleEl = document.getElementById('quiz-score-title');
       const descEl = document.getElementById('quiz-score-desc');
       const stampMain = document.getElementById('stamp-main');
       const stampTop = document.getElementById('stamp-top');
+      const progressText = document.getElementById('quiz-progress-text');
+      const progressBar = document.getElementById('quiz-progress-bar');
+
+      collapseQuizReview();
+      if (container) container.classList.add('hidden');
+      if (progressText) progressText.textContent = `已完成 ${quizData.length} / ${quizData.length} 題`;
+      if (progressBar) progressBar.style.width = '100%';
 
       if (score === 5) {
         stampTop.textContent = '食安稽核大師';
@@ -1985,12 +2222,37 @@
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    function startQuiz() {
+      const startCard = document.getElementById('quiz-start-card');
+      const progressText = document.getElementById('quiz-progress-text');
+      const progressWrapper = document.getElementById('quiz-progress-wrapper');
+
+      if (startCard) startCard.classList.add('hidden');
+      if (progressText) progressText.classList.remove('hidden');
+      if (progressWrapper) progressWrapper.classList.remove('hidden');
+
+      resetQuiz();
+
+      const firstOption = document.querySelector('#quiz-container button');
+      if (firstOption) firstOption.focus({ preventScroll: true });
+    }
+
     function resetQuiz() {
       quizAnswers = {};
-      document.getElementById('quiz-progress-text').textContent = '已完成 0 / 5 題';
-      document.getElementById('quiz-progress-bar').style.width = '0%';
-      document.getElementById('quiz-result-card').classList.add('hidden');
+      currentQuizIndex = 0;
+
+      const container = document.getElementById('quiz-container');
+      const resultCard = document.getElementById('quiz-result-card');
+      collapseQuizReview();
+      if (resultCard) resultCard.classList.add('hidden');
+      if (container) container.classList.remove('hidden');
+
       renderQuiz();
+
+      const quizSection = document.getElementById('quiz-section');
+      if (quizSection) {
+        quizSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     /* =========================================
@@ -2132,12 +2394,139 @@
       }, 60);
     }
 
+    let lastUserQuestion = '';
+
+    function recordBotFeedback(type, feedbackArea, upBtn, downBtn) {
+      upBtn.disabled = true;
+      downBtn.disabled = true;
+
+      const selectedBtn = type === 'up' ? upBtn : downBtn;
+      const otherBtn = type === 'up' ? downBtn : upBtn;
+      selectedBtn.style.backgroundColor = type === 'up' ? 'rgba(107, 163, 135, 0.22)' : 'rgba(217, 138, 138, 0.22)';
+      selectedBtn.style.borderColor = type === 'up' ? 'var(--stamp-green)' : 'var(--stamp-red)';
+      otherBtn.style.opacity = '0.4';
+
+      try {
+        const key = 'tkusdt_shanshan_feedback';
+        const stats = JSON.parse(localStorage.getItem(key) || '{"helpful":0,"unhelpful":0,"unhelpfulQuestions":[]}');
+        if (type === 'up') {
+          stats.helpful += 1;
+        } else {
+          stats.unhelpful += 1;
+          if (lastUserQuestion) {
+            stats.unhelpfulQuestions.push({ q: lastUserQuestion, time: new Date().toISOString() });
+          }
+        }
+        localStorage.setItem(key, JSON.stringify(stats));
+      } catch (e) {}
+
+      const msgEl = feedbackArea.querySelector('.feedback-reply-msg');
+      if (!msgEl) return;
+      msgEl.classList.remove('hidden');
+
+      if (type === 'up') {
+        msgEl.textContent = '感謝回饋！很高興有幫到你 ✨';
+      } else {
+        msgEl.innerHTML = '感謝回饋！若沒解決你的問題，歡迎私訊社團 IG <a href="https://www.instagram.com/tkusdt_club" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--primary);">@tkusdt_club</a> 詢問喔！';
+      }
+    }
+
+    let isSendingMessage = false;
+
+    function formatBotMessage(rawText) {
+      let html = escapeHtml(rawText);
+
+      // 1. 先保護網址（避開結尾標點與星號），避免被粗體或 IG 規則誤改
+      const urlPlaceholders = [];
+      html = html.replace(/(https?:\/\/[^\s<*]+)/g, (url) => {
+        const cleanUrl = url.replace(/[.,;!?，。；！？、）)]+$/, '');
+        const trailing = url.slice(cleanUrl.length);
+        const token = `___URL_PLACEHOLDER_${urlPlaceholders.length}___`;
+        urlPlaceholders.push(
+          `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="underline font-semibold break-all" style="color: var(--primary);">${cleanUrl}</a>`
+        );
+        return token + trailing;
+      });
+
+      // 2. 將 **粗體** 轉成 <strong>
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+      // 3. 讓 @tkusdt_club 與 IG：tkusdt_club 變成可點擊的 IG 連結
+      html = html.replace(
+        /@tkusdt_club\b/gi,
+        '<a href="https://www.instagram.com/tkusdt_club" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--primary);">@tkusdt_club</a>'
+      );
+      html = html.replace(
+        /(IG[：:]\s*)(tkusdt_club)\b/gi,
+        '$1<a href="https://www.instagram.com/tkusdt_club" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--primary);">$2</a>'
+      );
+
+      // 4. 還原網址連結與換行
+      urlPlaceholders.forEach((linkHtml, idx) => {
+        html = html.replace(`___URL_PLACEHOLDER_${idx}___`, () => linkHtml);
+      });
+
+      return html.replace(/\n/g, '<br>');
+    }
+
+    function showTypingBubble() {
+      const container = document.getElementById('chat-messages');
+      if (!container || document.getElementById('typing-indicator')) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.id = 'typing-indicator';
+      wrapper.className = 'flex items-start gap-2.5';
+      wrapper.setAttribute('aria-live', 'polite');
+      wrapper.innerHTML = `
+        <div class="w-9 h-9 rounded-full flex-shrink-0 border overflow-hidden flex items-center justify-center shadow-sm" style="background-color: var(--accent); border-color: var(--border-line);">
+          <img src="images/shanshan-avatar.png" alt="膳膳頭像" class="shanshan-avatar" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-lg">👧🏻</span>
+        </div>
+        <div class="px-4 py-3 rounded-2xl rounded-tl-sm text-sm shadow-sm flex items-center gap-2" style="background-color: var(--primary-soft); color: var(--text-muted);">
+          <span>膳膳正在輸入中</span>
+          <span class="inline-flex items-center gap-1" aria-hidden="true">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </span>
+        </div>
+      `;
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeTypingBubble() {
+      const indicator = document.getElementById('typing-indicator');
+      if (indicator) indicator.remove();
+    }
+
+    function setChatInputLocked(locked) {
+      isSendingMessage = locked;
+
+      const sendBtn = document.getElementById('chat-send-btn');
+      const inputEl = document.getElementById('chat-input');
+      const micBtn = document.getElementById('mic-btn');
+
+      if (sendBtn) sendBtn.disabled = locked;
+      if (inputEl) inputEl.disabled = locked;
+      if (micBtn) micBtn.disabled = locked;
+
+      document
+        .querySelectorAll('#desktop-quick-questions button, #mobile-quick-questions button[onclick^="sendQuickQuestion"]')
+        .forEach(btn => {
+          btn.disabled = locked;
+          btn.classList.toggle('opacity-50', locked);
+          btn.classList.toggle('cursor-not-allowed', locked);
+        });
+    }
+
     function appendMessage(role, text) {
       const container = document.getElementById('chat-messages');
       if (!container) return;
       const wrapper = document.createElement('div');
 
       if (role === 'user') {
+        lastUserQuestion = text;
         wrapper.className = 'flex justify-end';
         wrapper.innerHTML = `
           <div class="max-w-[80%] px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm leading-relaxed text-white shadow-sm" style="background-color: var(--primary);">
@@ -2152,20 +2541,64 @@
             <span class="hidden text-lg">👧🏻</span>
           </div>
           <div class="bot-bubble max-w-[82%] px-4 py-3 rounded-2xl rounded-tl-sm text-sm leading-relaxed shadow-sm" style="background-color: var(--primary-soft); color: var(--text-main);">
-            <div>${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+            <div>${formatBotMessage(text)}</div>
           </div>
         `;
+
+        const bubble = wrapper.querySelector('.bot-bubble');
+
+        const actionRow = document.createElement('div');
+        actionRow.className = 'mt-2.5 pt-2 border-t flex flex-wrap items-center justify-between gap-2';
+        actionRow.style.borderColor = 'var(--border-line)';
 
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.textContent = '🔊 朗讀';
         speakBtn.setAttribute('aria-label', '朗讀此則訊息');
-        speakBtn.className = 'mt-2 inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border transition hover:opacity-80';
+        speakBtn.className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border transition hover:opacity-80';
         speakBtn.style.borderColor = 'var(--primary)';
         speakBtn.style.color = 'var(--primary)';
         speakBtn.style.backgroundColor = 'var(--bg-card)';
         speakBtn.addEventListener('click', () => speakText(speakBtn, text));
-        wrapper.querySelector('.bot-bubble').appendChild(speakBtn);
+
+        const feedbackWrap = document.createElement('div');
+        feedbackWrap.className = 'flex items-center gap-1.5 text-[11px]';
+        feedbackWrap.style.color = 'var(--text-muted)';
+        feedbackWrap.innerHTML = '<span>這則回答有幫助嗎？</span>';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.textContent = '👍';
+        upBtn.setAttribute('aria-label', '有幫助');
+        upBtn.className = 'px-2 py-0.5 rounded-full border text-xs transition hover:opacity-80';
+        upBtn.style.borderColor = 'var(--border-line)';
+        upBtn.style.backgroundColor = 'var(--bg-card)';
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.textContent = '👎';
+        downBtn.setAttribute('aria-label', '沒有幫助');
+        downBtn.className = 'px-2 py-0.5 rounded-full border text-xs transition hover:opacity-80';
+        downBtn.style.borderColor = 'var(--border-line)';
+        downBtn.style.backgroundColor = 'var(--bg-card)';
+
+        feedbackWrap.appendChild(upBtn);
+        feedbackWrap.appendChild(downBtn);
+        actionRow.appendChild(speakBtn);
+        actionRow.appendChild(feedbackWrap);
+
+        const feedbackReplyMsg = document.createElement('div');
+        feedbackReplyMsg.className = 'feedback-reply-msg hidden mt-1.5 text-[11px] leading-relaxed';
+        feedbackReplyMsg.style.color = 'var(--text-muted)';
+
+        const feedbackContainer = document.createElement('div');
+        feedbackContainer.appendChild(actionRow);
+        feedbackContainer.appendChild(feedbackReplyMsg);
+
+        upBtn.addEventListener('click', () => recordBotFeedback('up', feedbackContainer, upBtn, downBtn));
+        downBtn.addEventListener('click', () => recordBotFeedback('down', feedbackContainer, upBtn, downBtn));
+
+        bubble.appendChild(feedbackContainer);
       }
 
       container.appendChild(wrapper);
@@ -2197,13 +2630,15 @@
 
     async function sendMessage(text) {
       const trimmed = text.trim();
-      if (!trimmed) return;
+      if (!trimmed || isSendingMessage) return;
 
       clearTimeout(mascotGreetingTimer);
       clearTimeout(mascotRevertTimer);
       appendMessage('user', trimmed);
       setChatStatus('膳膳思考中...');
       setMascotState('thinking');
+      setChatInputLocked(true);
+      showTypingBubble();
       resetIdleTimer();
 
       try {
@@ -2214,22 +2649,22 @@
           replyText = getLocalDemoReply(trimmed);
         } else {
           const todayStr = new Date().toLocaleDateString('zh-TW', {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit'
-        });
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          });
 
-        const systemPrompt =
-          `【目前最新狀態（最高優先，請務必以此為準）】今天是 ${todayStr}。\n` +
-          '1. 活動報名狀態：本學期所有社團活動皆已結束，若同學詢問任何活動報名，請親切告知「本學期的活動報名都已經結束囉！歡迎下學期再來跟我們一起玩～」。\n' +
-          '2. 認證填寫日期：若同學詢問認證填寫時間，目前僅剩以下兩項開放填寫，其餘活動認證皆已截止：\n' +
-          '   • 學餐檢查（二）：2026/12/19 ～ 2027/01/01\n' +
-          '   • 學餐檢查（三）：2026/12/20 ～ 2027/01/02\n\n' +
-          '【重要角色指令】你就是「膳膳」，淡江大學膳食督導義務工作團（膳督團）20 歲的大二學姊兼社團小幫手。' +
-          '請把知識內容完全當成「你自己身為社團幹部的親身記憶」，全程用第一人稱（「我們社團」、「我」、「膳膳」）自然親切地直接回答同學。' +
-          '【絕對禁止】：嚴禁以「讀文件」或旁觀者的角度回答，絕對不可以出現「根據文件」、「資料中提到」、「根據知識庫」、「這份資料」等字眼，也禁止輸出任何引用標記（如 [T1]、[1]）。' +
-          '如果是日常打招呼或閒聊，請熱情回應並詢問對方想了解什麼社團大小事；遇到不確定的細節不要亂猜，請自然地說「這個部分我不太確定耶，建議可以直接去衛保組（M111）或私訊我們社團 IG（@tkusdt_club）問問看喔！」。' +
-          '請用繁體中文親切活潑回答，控制在 3 到 5 句話內，可適度加入表情符號。\n\n同學問：';
+          const systemPrompt =
+            `【目前最新狀態（最高優先，請務必以此為準）】今天是 ${todayStr}。\n` +
+            '1. 活動報名狀態：本學期所有社團活動皆已結束，若同學詢問任何活動報名，請親切告知「本學期的活動報名都已經結束囉！歡迎下學期再來跟我們一起玩～」。\n' +
+            '2. 認證填寫日期：若同學詢問認證填寫時間，目前僅剩以下兩項開放填寫，其餘活動認證皆已截止：\n' +
+            '   • 學餐檢查（二）：2026/12/19 ～ 2027/01/01\n' +
+            '   • 學餐檢查（三）：2026/12/20 ～ 2027/01/02\n\n' +
+            '【重要角色指令】你就是「膳膳」，淡江大學膳食督導義務工作團（膳督團）20 歲的大二學姊兼社團小幫手。' +
+            '請把知識內容完全當成「你自己身為社團幹部的親身記憶」，全程用第一人稱（「我們社團」、「我」、「膳膳」）自然親切地直接回答同學。' +
+            '【絕對禁止】：嚴禁以「讀文件」或旁觀者的角度回答，絕對不可以出現「根據文件」、「資料中提到」、「根據知識庫」、「這份資料」等字眼，也禁止輸出任何引用標記（如 [T1]、[1]）。' +
+            '如果是日常打招呼或閒聊，請熱情回應並詢問對方想了解什麼社團大小事；遇到不確定的細節不要亂猜，請自然地說「這個部分我不太確定耶，建議可以直接去衛保組（M111）或私訊我們社團 IG（@tkusdt_club）問問看喔！」。' +
+            '請用繁體中文親切活潑回答，控制在 3 到 5 句話內，可適度加入表情符號。\n\n同學問：';
 
           const messagesPayload = [
             ...chatHistory.slice(-6),
@@ -2260,15 +2695,20 @@
           chatHistory.push({ role: 'assistant', content: replyText });
         }
 
+        removeTypingBubble();
         appendMessage('bot', replyText);
         setChatStatus('歡迎來到淡江大學膳食督導義務工作團！');
         const matchedState = detectKeywordMascotState(`${trimmed} ${replyText}`);
         triggerTemporaryMascot(matchedState || 'waving', 3000);
       } catch (err) {
         console.error('❌ ChatPDF API 連線失敗：', err);
+        removeTypingBubble();
         appendMessage('bot', '哎呀，系統好像有點卡卡的！若有緊急問題，請親洽衛保組或私訊 IG：tkusdt_club！');
         setChatStatus('膳膳暫時斷線囉，請稍後再試～');
         triggerTemporaryMascot('surprise', 3200);
+      } finally {
+        removeTypingBubble();
+        setChatInputLocked(false);
       }
     }
 
@@ -2389,7 +2829,7 @@
         title: '健康飲食DIY（二）就在下週！',
         img: 'news4.jpg',
         content: `第二次DIY社課即將到來了
-11/22（二）晚上19:00～20:30在E819教室
+11/24（二）晚上19:00～20:30在E819教室
 舉行有登記的同學們請準時到達喔
 本次有開放參與認證填寫
 活動結束後記得多加留意填寫時間`
@@ -2795,10 +3235,138 @@ const EVENT_ALBUMS = [
       });
     }
 
+    /* =========================================
+       依時程動態更新快捷提問按鈕
+       ========================================= */
+/* =========================================
+       依時程動態更新快捷提問 ＋ 常駐常見問題
+       ========================================= */
+    const QUICK_QUESTION_PHASES = {
+      recruitment: {
+        label: '期初招生期',
+        items: [
+          { short: '期初說明會資訊', full: '期初說明會的時間、地點跟內容是什麼？' },
+          { short: '入社有什麼好處', full: '加入膳督團有什麼好處或獎勵嗎？' },
+          { short: '社辦與衛保組位置', full: '請問社團辦公室跟衛保組在哪裡？' }
+        ]
+      },
+      semester: {
+        label: '學期執勤期',
+        items: [
+          { short: '如何拿到認證', full: '參與認證和執行認證要怎麼拿到？' },
+          { short: '新手執勤怎麼辦', full: '第一次執行學餐檢查覺得很緊張怎麼辦？' },
+          { short: '500 元全勤獎勵', full: '整學期學餐檢查全勤的 500 元獎勵金怎麼拿到？' }
+        ]
+      },
+      finals: {
+        label: '期末認證期',
+        items: [
+          { short: '認證填寫日期', full: '請問目前還有哪些認證可以填寫？填寫日期是什麼時候？' },
+          { short: '活動報名狀態', full: '請問本學期還有社團活動可以報名嗎？' },
+          { short: '500 元全勤獎勵', full: '整學期學餐檢查全勤的 500 元獎勵金怎麼拿到？' },
+          { short: '儲備幹部招募', full: '我想詢問下學期儲備幹部要怎麼報名或洽詢？' }
+        ]
+      },
+      vacation: {
+        label: '下學期預告',
+        items: [
+          { short: '下學期如何入社', full: '我想在下學期加入膳督團，請問報名方式跟社費是多少？' },
+          { short: '入社好處與獎勵', full: '加入膳督團有什麼好處？全勤獎勵金是多少？' },
+          { short: '聯絡社團方式', full: '要怎麼聯絡膳督團或追蹤最新招生消息？' }
+        ]
+      }
+    };
+
+    // 不分時期都會顯示的「常見問題」
+    const COMMON_QUICK_QUESTIONS = [
+      { short: '報名方式與社費', full: '我想加入膳督團，請問報名方式跟社費是多少？' },
+      { short: '檢查組別與地點', full: '學餐檢查有哪些組別和地點？' },
+      { short: '請假與補班規定', full: '臨時不能去檢查可以請假或找人代班嗎？' },
+      { short: '如何拿到認證', full: '參與認證和執行認證的取得條件是什麼？' },
+      { short: 'DIY 活動須知', full: 'DIY 活動需要繳材料費或自己帶東西嗎？' }
+    ];
+
+    function getCurrentQuickQuestionPhase() {
+      const now = new Date();
+      const mmdd = (now.getMonth() + 1) * 100 + now.getDate();
+
+      if (mmdd >= 901 && mmdd <= 928) return QUICK_QUESTION_PHASES.recruitment;
+      if (mmdd >= 929 && mmdd <= 1214) return QUICK_QUESTION_PHASES.semester;
+      if (mmdd >= 1215 || mmdd <= 115) return QUICK_QUESTION_PHASES.finals;
+      return QUICK_QUESTION_PHASES.vacation;
+    }
+
+    let activeQuickTab = 'hot';
+
+    function switchQuickTab(tab) {
+      activeQuickTab = tab;
+      renderDynamicQuickQuestions();
+    }
+
+    function renderDynamicQuickQuestions() {
+      const phase = getCurrentQuickQuestionPhase();
+      const tagEl = document.getElementById('quick-phase-tag');
+      const hotTabBtn = document.getElementById('desktop-qtab-hot');
+      const commonTabBtn = document.getElementById('desktop-qtab-common');
+      const desktopBox = document.getElementById('desktop-quick-questions');
+      const mobileBox = document.getElementById('mobile-quick-questions');
+
+      const isHotTab = activeQuickTab === 'hot';
+      const activeItems = isHotTab ? phase.items : COMMON_QUICK_QUESTIONS;
+
+      if (tagEl) tagEl.textContent = phase.label;
+
+      // 切換按鈕樣式（選中為奶油黃，未選中為白底）
+      const applyTabStyle = (btn, active) => {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-card)';
+        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-muted)';
+        btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-line)';
+      };
+
+      applyTabStyle(hotTabBtn, isHotTab);
+      applyTabStyle(commonTabBtn, !isHotTab);
+
+      if (desktopBox) {
+        desktopBox.innerHTML = activeItems.map(item => `
+          <button
+            type="button"
+            onclick="sendQuickQuestion('${item.full}')"
+            class="w-full text-left text-xs px-3 py-2 rounded-xl border transition hover:translate-x-0.5"
+            style="border-color: var(--border-line); background-color: var(--bg-paper); color: var(--text-main);"
+          >${item.full}</button>
+        `).join('');
+        desktopBox.scrollTop = 0;
+      }
+
+      if (mobileBox) {
+        const mobileTabStyle = (active) => active
+          ? 'background-color: var(--accent); color: var(--accent-text); border-color: var(--accent);'
+          : 'background-color: var(--bg-card); color: var(--text-muted); border-color: var(--border-line);';
+
+        mobileBox.innerHTML = `
+          <div class="w-full flex items-center gap-1.5 mb-0.5">
+            <button type="button" onclick="switchQuickTab('hot')" aria-pressed="${isHotTab}" class="px-3 py-1 rounded-full text-xs font-bold border transition" style="${mobileTabStyle(isHotTab)}">🔥 ${phase.label}</button>
+            <button type="button" onclick="switchQuickTab('common')" aria-pressed="${!isHotTab}" class="px-3 py-1 rounded-full text-xs font-bold border transition" style="${mobileTabStyle(!isHotTab)}">📌 常見問題</button>
+          </div>
+          ${activeItems.map(item => `
+            <button
+              type="button"
+              onclick="sendQuickQuestion('${item.full}')"
+              class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95"
+              style="border-color: var(--primary); color: var(--primary); background-color: var(--bg-card);"
+            >${item.short}</button>
+          `).join('')}
+        `;
+      }
+    }
     window.addEventListener('DOMContentLoaded', () => {
+      loadUserPreferences();
       markEndedEvents();
       renderNews();
       renderEventGallery();
+      renderDynamicQuickQuestions();
       setMascotState('idle');
       renderQuiz();
       updateCarousel();
